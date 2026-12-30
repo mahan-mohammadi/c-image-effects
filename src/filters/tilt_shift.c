@@ -19,8 +19,8 @@
  */
 int apply_tilt_shift(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     int w = src->width;
     int h = src->height;
@@ -32,7 +32,7 @@ int apply_tilt_shift(const Image *src, Image *dst)
     if (!tmp || !blur) {
         free(tmp);
         free(blur);
-        return -1;
+        return 0;
     }
 
     int radius = (w < h ? w : h) / 70;
@@ -117,5 +117,5 @@ int apply_tilt_shift(const Image *src, Image *dst)
 
     free(tmp);
     free(blur);
-    return 0;
+    return 1;
 }

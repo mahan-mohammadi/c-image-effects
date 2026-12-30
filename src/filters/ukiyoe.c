@@ -42,8 +42,8 @@ static float sample_lum(const Image *img, int x, int y)
 
 int apply_ukiyoe(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     static const uint8_t palette[8][3] = {
         {  28,  32,  44 }, /* sumi indigo */
@@ -117,5 +117,5 @@ int apply_ukiyoe(const Image *src, Image *dst)
         }
     }
 
-    return 0;
+    return 1;
 }

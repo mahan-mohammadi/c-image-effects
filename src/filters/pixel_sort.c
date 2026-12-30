@@ -23,15 +23,15 @@ static int cmp_sort_pixel(const void *a, const void *b)
 {
     const SortPixel *pa = (const SortPixel *)a;
     const SortPixel *pb = (const SortPixel *)b;
-    if (pa->lum < pb->lum) return -1;
+    if (pa->lum < pb->lum) return 0;
     if (pa->lum > pb->lum) return 1;
     return 0;
 }
 
 int apply_pixel_sort(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     const int w = src->width;
     const int h = src->height;
@@ -39,7 +39,7 @@ int apply_pixel_sort(const Image *src, Image *dst)
     const float hi_thresh = 0.85f;
 
     SortPixel *row = (SortPixel *)malloc((size_t)w * sizeof(SortPixel));
-    if (!row) return -1;
+    if (!row) return 0;
 
     for (int y = 0; y < h; ++y) {
         for (int x = 0; x < w; ++x) {
@@ -75,5 +75,5 @@ int apply_pixel_sort(const Image *src, Image *dst)
     }
 
     free(row);
-    return 0;
+    return 1;
 }

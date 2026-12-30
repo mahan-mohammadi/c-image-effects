@@ -16,8 +16,8 @@
  */
 int apply_halftone(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     const int cell_size = 6;
     const float max_radius = (float)cell_size * 0.62f;
@@ -69,5 +69,5 @@ int apply_halftone(const Image *src, Image *dst)
         }
     }
 
-    return 0;
+    return 1;
 }

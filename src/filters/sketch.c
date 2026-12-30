@@ -25,8 +25,8 @@ static float sample_lum_clamped(const Image *img, int x, int y)
  */
 int apply_sketch(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     const Color paper    = { 248, 245, 238, 255 };
     const Color graphite = {  28,  28,  32, 255 };
@@ -57,5 +57,5 @@ int apply_sketch(const Image *src, Image *dst)
         }
     }
 
-    return 0;
+    return 1;
 }

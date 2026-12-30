@@ -11,8 +11,8 @@
  */
 int apply_wave(const Image *src, Image *dst)
 {
-    if (!src || !dst || !src->data) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !dst || !src->data) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     int min_dim = (src->width < src->height) ? src->width : src->height;
     float amplitude = fmaxf(4.0f, (float)min_dim * 0.02f);
@@ -32,5 +32,5 @@ int apply_wave(const Image *src, Image *dst)
         }
     }
 
-    return 0;
+    return 1;
 }

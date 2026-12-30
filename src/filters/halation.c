@@ -59,8 +59,8 @@ static void box_blur_v(const float *src, float *dst, int w, int h, int radius)
 
 int apply_halation(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     const int w = src->width;
     const int h = src->height;
@@ -71,7 +71,7 @@ int apply_halation(const Image *src, Image *dst)
     if (!buf_a || !buf_b) {
         free(buf_a);
         free(buf_b);
-        return -1;
+        return 0;
     }
 
     /* 1. Bright-pass extraction */
@@ -110,5 +110,5 @@ int apply_halation(const Image *src, Image *dst)
 
     free(buf_a);
     free(buf_b);
-    return 0;
+    return 1;
 }

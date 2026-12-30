@@ -73,8 +73,8 @@ static void draw_dot(Image *dst, float cx, float cy, float radius,
 
 int apply_voronoi_stippling(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     const int w = src->width;
     const int h = src->height;
@@ -82,7 +82,7 @@ int apply_voronoi_stippling(const Image *src, Image *dst)
 
     /* Precompute darkness weights in [0, 1]. */
     float *weight = (float *)malloc(n_pix * sizeof(float));
-    if (!weight) return -1;
+    if (!weight) return 0;
 
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
@@ -112,7 +112,7 @@ int apply_voronoi_stippling(const Image *src, Image *dst)
         free(sum_x);
         free(sum_y);
         free(sum_w);
-        return -1;
+        return 0;
     }
 
     uint32_t rng = 0xC0FFEE42u;
@@ -202,5 +202,5 @@ int apply_voronoi_stippling(const Image *src, Image *dst)
     free(sum_x);
     free(sum_y);
     free(sum_w);
-    return 0;
+    return 1;
 }

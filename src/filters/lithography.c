@@ -40,8 +40,8 @@ static float sample_lum(const Image *img, int x, int y)
 
 int apply_lithography(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     const Color ink   = {  42,  38,  34, 255 };
     const Color paper = { 236, 228, 210, 255 };
@@ -77,5 +77,5 @@ int apply_lithography(const Image *src, Image *dst)
         }
     }
 
-    return 0;
+    return 1;
 }

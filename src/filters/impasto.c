@@ -16,8 +16,8 @@
  */
 int apply_impasto(const Image *src, Image *dst)
 {
-    if (!src || !dst || !src->data) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !dst || !src->data) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     const int w = src->width;
     const int h = src->height;
@@ -29,7 +29,7 @@ int apply_impasto(const Image *src, Image *dst)
 
     /* Precompute a luminance height map with a gentle stroke modulation. */
     float *height = (float *)malloc((size_t)w * (size_t)h * sizeof(float));
-    if (!height) return -1;
+    if (!height) return 0;
 
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
@@ -103,5 +103,5 @@ int apply_impasto(const Image *src, Image *dst)
     }
 
     free(height);
-    return 0;
+    return 1;
 }

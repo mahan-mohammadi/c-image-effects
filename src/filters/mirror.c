@@ -8,8 +8,8 @@
  */
 int apply_mirror(const Image *src, Image *dst)
 {
-    if (!src || !dst || !src->data) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !dst || !src->data) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     int mid = src->width / 2;
 
@@ -22,5 +22,5 @@ int apply_mirror(const Image *src, Image *dst)
         }
     }
 
-    return 0;
+    return 1;
 }

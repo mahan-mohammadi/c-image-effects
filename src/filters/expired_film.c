@@ -25,8 +25,8 @@ static uint32_t xorshift32(uint32_t *state)
 
 int apply_expired_film(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     uint32_t rng = 0x5EED1979u;
     const int total = src->width * src->height;
@@ -69,5 +69,5 @@ int apply_expired_film(const Image *src, Image *dst)
         dst->data[idx + 3] = src->data[idx + 3];
     }
 
-    return 0;
+    return 1;
 }

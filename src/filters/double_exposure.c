@@ -13,8 +13,8 @@
  */
 int apply_double_exposure(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     const int w = src->width;
     const int h = src->height;
@@ -54,5 +54,5 @@ int apply_double_exposure(const Image *src, Image *dst)
         }
     }
 
-    return 0;
+    return 1;
 }

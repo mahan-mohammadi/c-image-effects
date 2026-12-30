@@ -29,10 +29,10 @@ static float hash01(int x, int y, uint32_t seed)
 int apply_impressionism(const Image *src, Image *dst)
 {
     if (!src || !src->data || !dst) {
-        return -1;
+        return 0;
     }
-    if (image_alloc_like(src, dst) != 0) {
-        return -1;
+    if (!image_alloc_like(src, dst)) {
+        return 0;
     }
 
     const int w = src->width;
@@ -119,5 +119,5 @@ int apply_impressionism(const Image *src, Image *dst)
         }
     }
 
-    return 0;
+    return 1;
 }

@@ -84,9 +84,9 @@ static void quadtree_split(const Image *src, Image *dst,
 
 int apply_quadtree(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     quadtree_split(src, dst, 0, 0, src->width, src->height, 6, 0.055f);
-    return 0;
+    return 1;
 }

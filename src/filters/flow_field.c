@@ -30,8 +30,8 @@ static float sample_lum(const float *lum, int w, int h, int x, int y)
 
 int apply_flow_field(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     const int w = src->width;
     const int h = src->height;
@@ -45,7 +45,7 @@ int apply_flow_field(const Image *src, Image *dst)
         free(lum);
         free(tx);
         free(ty);
-        return -1;
+        return 0;
     }
 
     for (int y = 0; y < h; y++) {
@@ -136,5 +136,5 @@ int apply_flow_field(const Image *src, Image *dst)
     free(lum);
     free(tx);
     free(ty);
-    return 0;
+    return 1;
 }

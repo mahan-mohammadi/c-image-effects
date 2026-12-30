@@ -34,10 +34,10 @@ static float cell_hash(int cx, int cy, int salt)
 int apply_stained_glass(const Image *src, Image *dst)
 {
     if (!src || !dst || !src->data) {
-        return -1;
+        return 0;
     }
-    if (image_alloc_like(src, dst) != 0) {
-        return -1;
+    if (!image_alloc_like(src, dst)) {
+        return 0;
     }
 
     const int w = src->width;
@@ -68,7 +68,7 @@ int apply_stained_glass(const Image *src, Image *dst)
         free(counts);
         free(nearest_id);
         free(is_border);
-        return -1;
+        return 0;
     }
 
     for (int gy = 0; gy < grid_h; gy++) {
@@ -153,5 +153,5 @@ int apply_stained_glass(const Image *src, Image *dst)
     free(counts);
     free(nearest_id);
     free(is_border);
-    return 0;
+    return 1;
 }

@@ -30,10 +30,10 @@ static float paper_noise(int x, int y)
 int apply_watercolor(const Image *src, Image *dst)
 {
     if (!src || !src->data || !dst) {
-        return -1;
+        return 0;
     }
-    if (image_alloc_like(src, dst) != 0) {
-        return -1;
+    if (!image_alloc_like(src, dst)) {
+        return 0;
     }
 
     const int radius = 3;
@@ -111,5 +111,5 @@ int apply_watercolor(const Image *src, Image *dst)
         }
     }
 
-    return 0;
+    return 1;
 }

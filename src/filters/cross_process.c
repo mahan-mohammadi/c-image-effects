@@ -22,8 +22,8 @@ static float s_curve(float x, float strength)
 
 int apply_cross_process(const Image *src, Image *dst)
 {
-    if (!src || !src->data || !dst) return -1;
-    if (image_alloc_like(src, dst) != 0) return -1;
+    if (!src || !src->data || !dst) return 0;
+    if (!image_alloc_like(src, dst)) return 0;
 
     const int total = src->width * src->height;
     for (int i = 0; i < total; ++i) {
@@ -47,5 +47,5 @@ int apply_cross_process(const Image *src, Image *dst)
         dst->data[idx + 3] = src->data[idx + 3];
     }
 
-    return 0;
+    return 1;
 }
