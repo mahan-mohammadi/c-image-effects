@@ -27,10 +27,11 @@ int apply_neon(const Image *src, Image *dst)
     static const Color neon_a = {   0, 240, 255, 255 };  /* electric cyan */
     static const Color neon_b = { 255,  40, 200, 255 };  /* neon magenta */
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < src->height; ++y) {
+    for (y = 0; y < src->height; ++y) {
         for (int x = 0; x < src->width; ++x) {
             float gx = 0.0f;
             float gy = 0.0f;

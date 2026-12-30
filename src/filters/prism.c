@@ -26,10 +26,11 @@ int apply_prism(const Image *src, Image *dst)
 
     float base_shift = (float)(w < h ? w : h) * 0.018f;
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < h; y++) {
+    for (y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             float dx = (float)x - cx;
             float dy = (float)y - cy;

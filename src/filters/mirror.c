@@ -13,10 +13,11 @@ int apply_mirror(const Image *src, Image *dst)
 
     int mid = src->width / 2;
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < src->height; y++) {
+    for (y = 0; y < src->height; y++) {
         for (int x = 0; x < src->width; x++) {
             int sx = (x < mid) ? x : (src->width - 1 - x);
             uint8_t px[4];

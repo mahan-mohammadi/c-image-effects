@@ -22,10 +22,11 @@ int apply_double_exposure(const Image *src, Image *dst)
     const int shift_y = h / 32;
     const float ghost_mix = 0.65f;
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < h; ++y) {
+    for (y = 0; y < h; ++y) {
         const int gy = clamp_int(y - shift_y, 0, h - 1);
         for (int x = 0; x < w; ++x) {
             const int gx = clamp_int((w - 1 - x) + shift_x, 0, w - 1);

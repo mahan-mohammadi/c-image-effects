@@ -28,10 +28,11 @@ int apply_moire(const Image *src, Image *dst)
     const float cos_t = 0.9659f; /* cos(15 deg) */
     const float sin_t = 0.2588f; /* sin(15 deg) */
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < h; ++y) {
+    for (y = 0; y < h; ++y) {
         for (int x = 0; x < w; ++x) {
             float dx = (float)x - cx;
             float dy = (float)y - cy;

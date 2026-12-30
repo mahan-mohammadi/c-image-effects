@@ -36,10 +36,11 @@ int apply_video_feedback(const Image *src, Image *dst)
     const float angle_step = 0.085f; /* radians per echo */
     const float decay = 0.62f;
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < h; ++y) {
+    for (y = 0; y < h; ++y) {
         for (int x = 0; x < w; ++x) {
             uint8_t base[4];
             image_get_pixel(src, x, y, base);

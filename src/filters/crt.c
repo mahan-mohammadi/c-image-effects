@@ -17,10 +17,11 @@ int apply_crt(const Image *src, Image *dst)
     float cx = (float)(src->width - 1) * 0.5f;
     float cy = (float)(src->height - 1) * 0.5f;
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < src->height; ++y) {
+    for (y = 0; y < src->height; ++y) {
         float scan = (y % 2 == 0) ? 0.72f : 1.0f;
         for (int x = 0; x < src->width; ++x) {
             float nx = ((float)x - cx) / cx;

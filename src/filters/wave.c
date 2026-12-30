@@ -21,10 +21,11 @@ int apply_wave(const Image *src, Image *dst)
     const float freq_y = 0.06f;
     const float freq_x = 0.045f;
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < src->height; y++) {
+    for (y = 0; y < src->height; y++) {
         float offset_x = amplitude * sinf((float)y * freq_y);
         for (int x = 0; x < src->width; x++) {
             float offset_y = (amplitude * 0.5f) * sinf((float)x * freq_x);

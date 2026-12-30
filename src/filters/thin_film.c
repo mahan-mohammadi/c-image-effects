@@ -30,10 +30,11 @@ int apply_thin_film(const Image *src, Image *dst)
     const float lam_g = 532.0f;
     const float lam_b = 460.0f;
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < h; y++) {
+    for (y = 0; y < h; y++) {
         float ny = (float)y / (float)(h > 1 ? h - 1 : 1);
         for (int x = 0; x < w; x++) {
             float nx = (float)x / (float)(w > 1 ? w - 1 : 1);

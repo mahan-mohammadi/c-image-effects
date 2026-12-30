@@ -26,10 +26,11 @@ int apply_gouache(const Image *src, Image *dst)
     const float sigma_color = 32.0f;
     const float inv_2sc2 = 1.0f / (2.0f * sigma_color * sigma_color);
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < h; y++) {
+    for (y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             uint8_t center[4];
             image_get_pixel(src, x, y, center);

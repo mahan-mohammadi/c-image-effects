@@ -11,10 +11,11 @@ int apply_glitch(const Image *src, Image *dst)
     if (!image_alloc_like(src, dst))
         return 0;
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < src->height; ++y) {
+    for (y = 0; y < src->height; ++y) {
         int band = y / 18;
         int shift = 0;
         if ((band * 31 + 7) % 5 == 0)

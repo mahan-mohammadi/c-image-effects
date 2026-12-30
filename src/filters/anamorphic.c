@@ -35,10 +35,11 @@ int apply_anamorphic(const Image *src, Image *dst)
     }
 
     float threshold = 0.72f;
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < h; y++) {
+    for (y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             size_t p = (size_t)y * (size_t)w + (size_t)x;
             size_t idx = p * (size_t)ch;
@@ -60,7 +61,7 @@ int apply_anamorphic(const Image *src, Image *dst)
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < h; y++) {
+    for (y = 0; y < h; y++) {
         size_t row = (size_t)y * (size_t)w;
         for (int x = 0; x < w; x++) {
             float acc = 0.0f;
@@ -81,7 +82,7 @@ int apply_anamorphic(const Image *src, Image *dst)
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < h; y++) {
+    for (y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             size_t p = (size_t)y * (size_t)w + (size_t)x;
             size_t idx = p * (size_t)ch;

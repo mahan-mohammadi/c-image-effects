@@ -28,10 +28,11 @@ int apply_oil_paint(const Image *src, Image *dst)
     const int w = src->width;
     const int h = src->height;
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < h; ++y) {
+    for (y = 0; y < h; ++y) {
         for (int x = 0; x < w; ++x) {
             int count[20] = {0};
             float sum_r[20] = {0.0f};

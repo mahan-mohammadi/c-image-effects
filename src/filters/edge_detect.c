@@ -25,10 +25,11 @@ int apply_edge_detect(const Image *src, Image *dst)
         {  1,  2,  1 }
     };
 
+    int y;
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)
 #endif
-    for (int y = 0; y < src->height; ++y) {
+    for (y = 0; y < src->height; ++y) {
         for (int x = 0; x < src->width; ++x) {
             float gx = 0.0f;
             float gy = 0.0f;
