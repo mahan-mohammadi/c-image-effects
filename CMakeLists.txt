@@ -34,6 +34,22 @@ set(FILTER_SOURCES
     src/filters/neon.c
     src/filters/bloom.c
     src/filters/glitch.c
+    src/filters/oil_paint.c
+    src/filters/watercolor.c
+    src/filters/impressionism.c
+    src/filters/pastel.c
+    src/filters/halftone.c
+    src/filters/duotone.c
+    src/filters/solarize.c
+    src/filters/sketch.c
+    src/filters/chromatic.c
+    src/filters/swirl.c
+    src/filters/wave.c
+    src/filters/mirror.c
+    src/filters/stained_glass.c
+    src/filters/mosaic.c
+    src/filters/crosshatch.c
+    src/filters/pointillism.c
 )
 
 add_executable(image-effects

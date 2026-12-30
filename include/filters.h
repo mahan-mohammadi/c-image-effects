@@ -34,4 +34,28 @@ int apply_neon(const Image *src, Image *dst);
 int apply_bloom(const Image *src, Image *dst);
 int apply_glitch(const Image *src, Image *dst);
 
+/* Artistic & painterly effects */
+int apply_oil_paint(const Image *src, Image *dst);
+int apply_watercolor(const Image *src, Image *dst);
+int apply_impressionism(const Image *src, Image *dst);
+int apply_pastel(const Image *src, Image *dst);
+
+/* Printmaking & darkroom effects */
+int apply_halftone(const Image *src, Image *dst);
+int apply_duotone(const Image *src, Image *dst);
+int apply_solarize(const Image *src, Image *dst);
+int apply_sketch(const Image *src, Image *dst);
+
+/* Stylized distortion & symmetry effects */
+int apply_chromatic(const Image *src, Image *dst);
+int apply_swirl(const Image *src, Image *dst);
+int apply_wave(const Image *src, Image *dst);
+int apply_mirror(const Image *src, Image *dst);
+
+/* Illustration & mosaic effects */
+int apply_stained_glass(const Image *src, Image *dst);
+int apply_mosaic(const Image *src, Image *dst);
+int apply_crosshatch(const Image *src, Image *dst);
+int apply_pointillism(const Image *src, Image *dst);
+
 #endif

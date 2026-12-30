@@ -41,6 +41,26 @@ static const FilterEntry FILTERS[] = {
     { "neon",         "Retro/FX",    "Glowing cyan-to-magenta Sobel edges",                  apply_neon },
     { "bloom",        "Retro/FX",    "Bright-pass threshold + blur additive glow",           apply_bloom },
     { "glitch",       "Retro/FX",    "Digital band displacement with RGB channel split",     apply_glitch },
+    /* Painting & Fine Art */
+    { "oil_paint",    "Painting",    "Intensity-histogram painterly oil brush strokes",      apply_oil_paint },
+    { "watercolor",   "Painting",    "Edge-preserving wash with pigment pooling & grain",    apply_watercolor },
+    { "impressionism","Painting",    "Gradient-oriented elliptical brush dabs",              apply_impressionism },
+    { "pastel",       "Painting",    "Soft chalk-white lift with directional paper grain",   apply_pastel },
+    /* Printmaking & Darkroom */
+    { "halftone",     "Print",       "Newspaper-style circular halftone dot screen",         apply_halftone },
+    { "duotone",      "Print",       "Indigo-to-amber two-tone S-curve print",               apply_duotone },
+    { "solarize",     "Print",       "Sabattier darkroom inversion above threshold 128",     apply_solarize },
+    { "sketch",       "Print",       "Pencil sketch from Sobel luminance edges",             apply_sketch },
+    /* Stylized Distortion */
+    { "chromatic",    "Distortion",  "Radial RGB chromatic aberration lens fringe",          apply_chromatic },
+    { "swirl",        "Distortion",  "Vortex twist around center with quadratic falloff",    apply_swirl },
+    { "wave",         "Distortion",  "Sinusoidal horizontal and vertical ripple warp",       apply_wave },
+    { "mirror",       "Distortion",  "Horizontal symmetry mirroring left half to right",     apply_mirror },
+    /* Illustration & Mosaic */
+    { "stained_glass","Mosaic",      "Voronoi cells with average color and dark lead lines", apply_stained_glass },
+    { "mosaic",       "Mosaic",      "12x12 average-color tiles with subtle grout edges",    apply_mosaic },
+    { "crosshatch",   "Mosaic",      "4-layer luminance-driven ink hatching on parchment",   apply_crosshatch },
+    { "pointillism",  "Mosaic",      "Circular paint dabs over a softly washed canvas",      apply_pointillism },
 };
 
 static const size_t FILTER_COUNT = sizeof(FILTERS) / sizeof(FILTERS[0]);
