@@ -42,6 +42,9 @@ int apply_chromatic_dispersion(const Image *src, Image *dst)
         sum_w[2] += spec_w[i][2];
     }
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; ++y) {
         for (int x = 0; x < w; ++x) {
             float dx = (float)x - cx;

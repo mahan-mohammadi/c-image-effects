@@ -116,6 +116,11 @@ if(NOT MSVC)
     target_link_libraries(image-effects PRIVATE m)
 endif()
 
+find_package(OpenMP)
+if(OpenMP_C_FOUND)
+    target_link_libraries(image-effects PRIVATE OpenMP::OpenMP_C)
+endif()
+
 install(TARGETS image-effects RUNTIME DESTINATION bin)
 install(FILES README.md DESTINATION share/doc/c-image-effects)
 if(EXISTS "${CMAKE_SOURCE_DIR}/docs/FILTERS.md")

@@ -40,6 +40,9 @@ int apply_tilt_shift(const Image *src, Image *dst)
     if (radius > 14) radius = 14;
 
     /* Pass 1: horizontal box blur src -> tmp */
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             int sum_r = 0, sum_g = 0, sum_b = 0;
@@ -62,6 +65,9 @@ int apply_tilt_shift(const Image *src, Image *dst)
     }
 
     /* Pass 2: vertical box blur tmp -> blur */
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         int y0 = clamp_int(y - radius, 0, h - 1);
         int y1 = clamp_int(y + radius, 0, h - 1);
@@ -89,6 +95,9 @@ int apply_tilt_shift(const Image *src, Image *dst)
     float falloff = 0.22f;
     float sat_boost = 1.28f;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         float ny = (float)y / (float)(h > 1 ? h - 1 : 1);
         float dist = fabsf(ny - focus_y);

@@ -28,6 +28,9 @@ int apply_diffraction(const Image *src, Image *dst)
     if (!bright) return 0;
 
     float threshold = 0.78f;
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             size_t p = (size_t)y * (size_t)w + (size_t)x;
@@ -52,6 +55,9 @@ int apply_diffraction(const Image *src, Image *dst)
     if (max_len < 10) max_len = 10;
     if (max_len > 38) max_len = 38;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             float spike = 0.0f;

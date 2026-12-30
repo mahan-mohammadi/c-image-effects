@@ -12,6 +12,9 @@ int apply_heat_haze(const Image *src, Image *dst)
     if (!image_alloc_like(src, dst))
         return 0;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; ++y) {
         for (int x = 0; x < src->width; ++x) {
             float dx = sinf((float)y * 0.08f + (float)x * 0.02f) * 5.0f;

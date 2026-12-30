@@ -24,6 +24,9 @@ int apply_blur(const Image *src, Image *dst)
     const float inv_count = 1.0f / (float)(radius * 2 + 1);
 
     /* Pass 1: Horizontal */
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; ++y) {
         for (int x = 0; x < src->width; ++x) {
             float sum[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
@@ -41,6 +44,9 @@ int apply_blur(const Image *src, Image *dst)
     }
 
     /* Pass 2: Vertical */
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; ++y) {
         for (int x = 0; x < src->width; ++x) {
             float sum[4] = { 0.0f, 0.0f, 0.0f, 0.0f };

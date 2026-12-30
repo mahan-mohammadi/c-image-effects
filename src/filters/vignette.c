@@ -16,6 +16,9 @@ int apply_vignette(const Image *src, Image *dst)
     float cy = (float)(src->height - 1) * 0.5f;
     float max_dist = sqrtf(cx * cx + cy * cy);
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; ++y) {
         for (int x = 0; x < src->width; ++x) {
             float dx = (float)x - cx;

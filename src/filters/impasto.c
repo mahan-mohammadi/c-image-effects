@@ -31,6 +31,9 @@ int apply_impasto(const Image *src, Image *dst)
     float *height = (float *)malloc((size_t)w * (size_t)h * sizeof(float));
     if (!height) return 0;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             uint8_t px[4];
@@ -43,6 +46,9 @@ int apply_impasto(const Image *src, Image *dst)
         }
     }
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             /* Compute central-difference surface gradients (dh/dx, dh/dy). */

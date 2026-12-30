@@ -35,6 +35,9 @@ int apply_anamorphic(const Image *src, Image *dst)
     }
 
     float threshold = 0.72f;
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             size_t p = (size_t)y * (size_t)w + (size_t)x;
@@ -54,6 +57,9 @@ int apply_anamorphic(const Image *src, Image *dst)
     float sigma = (float)radius * 0.42f;
     float inv_2s2 = 1.0f / (2.0f * sigma * sigma);
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         size_t row = (size_t)y * (size_t)w;
         for (int x = 0; x < w; x++) {
@@ -72,6 +78,9 @@ int apply_anamorphic(const Image *src, Image *dst)
     }
 
     /* Composite cyan-blue anamorphic streaks */
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             size_t p = (size_t)y * (size_t)w + (size_t)x;

@@ -24,6 +24,9 @@ int apply_swirl(const Image *src, Image *dst)
     /* Peak twist angle at the center (in radians). */
     const float twist = 2.8f;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; y++) {
         for (int x = 0; x < src->width; x++) {
             float dx = (float)x - cx;

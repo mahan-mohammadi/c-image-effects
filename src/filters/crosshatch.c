@@ -31,6 +31,9 @@ int apply_crosshatch(const Image *src, Image *dst)
     const Color paper = { 246, 241, 228, 255 };
     const Color ink   = {  28,  26,  24, 255 };
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             uint8_t px[4];

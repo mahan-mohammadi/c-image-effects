@@ -21,6 +21,9 @@ int apply_duotone(const Image *src, Image *dst)
     const Color shadow    = {  20,  28,  92, 255 };
     const Color highlight = { 255, 198, 112, 255 };
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; ++y) {
         for (int x = 0; x < src->width; ++x) {
             uint8_t px[4];

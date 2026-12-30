@@ -21,14 +21,18 @@ jobs:
         include:
           - os: ubuntu-latest
             artifact_ext: tar.gz
-            cpack_gen: TGZ
+            archive_name: c-image-effects-ubuntu-latest.tar.gz
           - os: windows-latest
             artifact_ext: zip
-            cpack_gen: ZIP
+            archive_name: c-image-effects-windows-latest.zip
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install OpenMP development headers (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libomp-dev
 
       - name: Configure CMake
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -39,21 +43,62 @@ jobs:
       - name: Smoke test
         shell: bash
         run: |
+          set -euo pipefail
           if [ -f build/image-effects ]; then
             ./build/image-effects --list
-          else
+          elif [ -f build/Release/image-effects.exe ]; then
             ./build/Release/image-effects.exe --list
+          else
+            echo "Built binary not found" >&2
+            exit 1
           fi
 
-      - name: Package with CPack
-        working-directory: build
-        run: cpack -G ${{ matrix.cpack_gen }} -C Release
+      - name: Package release archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="dist/c-image-effects-${{ matrix.os }}"
+          rm -rf dist
+          mkdir -p "$stage/gui" "$stage/docs"
+
+          if [ -f build/image-effects ]; then
+            cp build/image-effects "$stage/"
+          elif [ -f build/Release/image-effects.exe ]; then
+            cp build/Release/image-effects.exe "$stage/"
+          else
+            echo "Built binary not found" >&2
+            exit 1
+          fi
+
+          for required in gui/app.py README.md docs/FILTERS.md; do
+            if [ ! -f "$required" ]; then
+              echo "Required file missing: $required" >&2
+              exit 1
+            fi
+          done
+
+          cp gui/app.py "$stage/gui/app.py"
+          cp README.md "$stage/README.md"
+          cp docs/FILTERS.md "$stage/docs/FILTERS.md"
+
+          archive="dist/${{ matrix.archive_name }}"
+          if [ "${{ matrix.artifact_ext }}" = "tar.gz" ]; then
+            tar -czf "$archive" -C dist "c-image-effects-${{ matrix.os }}"
+          else
+            7z a -tzip "$archive" "$stage"
+          fi
+
+          if [ ! -s "$archive" ]; then
+            echo "Release archive was not produced or is empty: $archive" >&2
+            exit 1
+          fi
 
       - name: Upload build package
         uses: actions/upload-artifact@v4
         with:
           name: c-image-effects-${{ matrix.os }}
-          path: build/c-image-effects-*.${{ matrix.artifact_ext }}
+          path: dist/${{ matrix.archive_name }}
+          if-no-files-found: error
 
   release:
     name: Publish GitHub Release

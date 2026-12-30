@@ -22,6 +22,9 @@ int apply_fauvism(const Image *src, Image *dst)
     const int w = src->width;
     const int h = src->height;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             uint8_t px[4];

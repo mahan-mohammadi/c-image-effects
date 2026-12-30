@@ -16,6 +16,9 @@ int apply_vaporwave(const Image *src, Image *dst)
     static const Color mid_col    = { 255,  70, 180, 255 };  /* hot pink */
     static const Color high_col   = {  60, 240, 255, 255 };  /* electric cyan */
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; ++y) {
         float scan = (y % 4 == 0) ? 0.88f : 1.0f;
         for (int x = 0; x < src->width; ++x) {

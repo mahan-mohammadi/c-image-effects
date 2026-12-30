@@ -14,6 +14,9 @@ int apply_vhs(const Image *src, Image *dst)
     if (!image_alloc_like(src, dst))
         return 0;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; ++y) {
         float jitter = sinf((float)y * 0.12f) * 2.5f;
         /* Occasional stronger tracking bar */

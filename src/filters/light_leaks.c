@@ -26,6 +26,9 @@ int apply_light_leaks(const Image *src, Image *dst)
     const float inv_w = (w > 1) ? 1.0f / (float)(w - 1) : 0.0f;
     const float inv_h = (h > 1) ? 1.0f / (float)(h - 1) : 0.0f;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; ++y) {
         const float v = (float)y * inv_h;
         for (int x = 0; x < w; ++x) {

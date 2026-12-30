@@ -20,6 +20,9 @@ int apply_solarize(const Image *src, Image *dst)
 
     const uint8_t threshold = 128;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; ++y) {
         for (int x = 0; x < src->width; ++x) {
             uint8_t px[4];

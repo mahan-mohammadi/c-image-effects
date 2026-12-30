@@ -16,14 +16,22 @@ All previews below are generated directly by `image-effects` from `assets/sample
 
 ## Quick Start
 
-### Build
+### Build (with optional OpenMP)
+
+CMake automatically detects **OpenMP** (`find_package(OpenMP)`) and links `OpenMP::OpenMP_C` when available. Safe independent outer row loops across 40 of the 80 filters are parallelized with `#pragma omp parallel for schedule(static)`; builds still succeed cleanly without OpenMP.
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
 ```
 
-### Usage
+To control the number of threads at runtime:
+
+```bash
+OMP_NUM_THREADS=4 ./build/image-effects assets/sample.png output/neon.png neon
+```
+
+### CLI Usage
 
 ```bash
 # List all available filters
@@ -35,6 +43,26 @@ cmake --build build -j
 # Run all 80 filters at once into a folder
 ./build/image-effects assets/sample.png --all output
 ```
+
+### Desktop GUI
+
+A modern dark-theme desktop GUI (`gui/app.py`) wraps the compiled C binary directly with zero filter duplication.
+
+![GUI Screenshot](docs/images/gui_screenshot.png)
+
+**Dependencies:** `python3`, `tkinter`, and `pillow` (`pip install pillow`).
+
+```bash
+# Launch the GUI
+python3 gui/app.py
+
+# Or open directly with an image and filter selected
+python3 gui/app.py --image assets/sample.png --filter neon
+```
+
+**Fast Preview vs. Full-Resolution Output:**
+- **Preview (reduced-res, async, cached):** Selecting a filter downscales the input to ~420px wide (Lanczos), runs the C backend in a background thread so the UI stays responsive, and caches the result in memory by `(image_path, mtime, filter_name, preview_size)` for instant switching.
+- **Full-Resolution Output:** Clicking **Apply Full Resolution & Save** runs the same filter on the original full-size image and writes it to disk.
 
 ---
 
@@ -230,4 +258,11 @@ c-image-effects/
 
 ## Releases
 
-GitHub Actions automatically builds and publishes packaged releases (Linux & Windows) whenever a version tag like `v1.0.0` is pushed.
+GitHub Actions (`.github/workflows/release.yml`) builds Release binaries with OpenMP on **Linux** (`ubuntu-latest`) and **Windows** (`windows-latest`), runs a `--list` smoke test, and packages `image-effects`, `gui/app.py`, `README.md`, and `docs/FILTERS.md` into `.tar.gz` / `.zip` archives.
+
+- Normal pushes and pull requests build and upload CI artifacts without publishing a release.
+- Pushing a version tag publishes a GitHub Release automatically with generated release notes:
+
+```bash
+git tag v1.0.0 && git push --tags
+```

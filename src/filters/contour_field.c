@@ -30,6 +30,9 @@ int apply_contour_field(const Image *src, Image *dst)
     const int h = src->height;
     const float levels = 12.0f;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             /* Light 3x3 box smoothing so contour lines are clean, not noisy. */

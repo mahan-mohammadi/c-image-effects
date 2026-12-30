@@ -27,6 +27,9 @@ int apply_night_vision(const Image *src, Image *dst)
     float max_r = (w < h ? (float)w : (float)h) * 0.55f;
     if (max_r < 1.0f) max_r = 1.0f;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         /* Subtle horizontal scanline modulation */
         float scanline = (y % 2 == 0) ? 1.0f : 0.86f;

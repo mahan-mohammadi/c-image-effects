@@ -24,6 +24,9 @@ int apply_cyanotype(const Image *src, Image *dst)
     const Color mid    = { 38, 108, 168, 255 };   /* Classic cyanotype blue */
     const Color paper  = { 242, 240, 232, 255 };  /* Warm cotton rag paper */
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             size_t idx = ((size_t)y * (size_t)w + (size_t)x) * (size_t)ch;

@@ -19,6 +19,9 @@ int apply_emboss(const Image *src, Image *dst)
         {  0.0f,  1.0f, 2.0f }
     };
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; ++y) {
         for (int x = 0; x < src->width; ++x) {
             float sum[3] = { 0.0f, 0.0f, 0.0f };

@@ -28,6 +28,9 @@ int apply_photogravure(const Image *src, Image *dst)
     const Color mid   = { 128, 108,  88, 255 };   /* Soft umber midtone */
     const Color paper = { 238, 229, 210, 255 };   /* Cream intaglio paper */
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
             size_t idx = ((size_t)y * (size_t)w + (size_t)x) * (size_t)ch;

@@ -18,6 +18,9 @@ int apply_fisheye(const Image *src, Image *dst)
     float cy = (float)(src->height - 1) * 0.5f;
     float strength = 1.65f;
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; ++y) {
         for (int x = 0; x < src->width; ++x) {
             float nx = ((float)x - cx) / cx;

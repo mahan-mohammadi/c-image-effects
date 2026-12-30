@@ -23,6 +23,9 @@ int apply_chromatic(const Image *src, Image *dst)
     /* Scale the maximum channel shift with image size for consistent look. */
     float max_shift = fmaxf(3.0f, (float)(src->width < src->height ? src->width : src->height) * 0.012f);
 
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (int y = 0; y < src->height; y++) {
         for (int x = 0; x < src->width; x++) {
             float dx = (float)x - cx;
