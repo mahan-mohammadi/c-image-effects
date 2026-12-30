@@ -50,6 +50,49 @@ set(FILTER_SOURCES
     src/filters/mosaic.c
     src/filters/crosshatch.c
     src/filters/pointillism.c
+    src/filters/redscale.c
+    src/filters/cross_process.c
+    src/filters/halation.c
+    src/filters/expired_film.c
+    src/filters/double_exposure.c
+    src/filters/infrared.c
+    src/filters/light_leaks.c
+    src/filters/ukiyoe.c
+    src/filters/linocut.c
+    src/filters/lithography.c
+    src/filters/stippling.c
+    src/filters/risograph.c
+    src/filters/mezzotint.c
+    src/filters/impasto.c
+    src/filters/palette_knife.c
+    src/filters/gouache.c
+    src/filters/cubism.c
+    src/filters/fauvism.c
+    src/filters/dry_brush.c
+    src/filters/datamosh.c
+    src/filters/video_feedback.c
+    src/filters/chromatic_dispersion.c
+    src/filters/pixel_sort.c
+    src/filters/ascii_art.c
+    src/filters/dithering.c
+    src/filters/databend.c
+    src/filters/moire.c
+    src/filters/voronoi_stippling.c
+    src/filters/reaction_diffusion.c
+    src/filters/flow_field.c
+    src/filters/voronoi_mosaic.c
+    src/filters/fractal_flame.c
+    src/filters/contour_field.c
+    src/filters/quadtree.c
+    src/filters/tilt_shift.c
+    src/filters/anamorphic.c
+    src/filters/long_exposure.c
+    src/filters/prism.c
+    src/filters/thin_film.c
+    src/filters/cyanotype.c
+    src/filters/photogravure.c
+    src/filters/diffraction.c
+    src/filters/night_vision.c
 )
 
 add_executable(image-effects
