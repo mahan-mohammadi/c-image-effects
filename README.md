@@ -1,6 +1,6 @@
 # C Image Effects
 
-A beginner-friendly collection of **21 image processing and artistic post-processing filters** written from scratch in pure **C17** (no OpenCV, just `stb_image` and `stb_image_write`).
+A beginner-friendly collection of **37 image processing and artistic post-processing filters** written from scratch in pure **C17** (no OpenCV, just `stb_image` and `stb_image_write`).
 
 Each filter lives in its own small, readable `.c` file with comments explaining the math behind it — ideal for learning how image filters work under the hood.
 
@@ -32,7 +32,7 @@ cmake --build build -j
 # Apply a single filter
 ./build/image-effects assets/sample.png output/neon.png neon
 
-# Run all 21 filters at once into a folder
+# Run all 37 filters at once into a folder
 ./build/image-effects assets/sample.png --all output
 ```
 
@@ -89,6 +89,42 @@ See the full learning guide in **[docs/FILTERS.md](docs/FILTERS.md)**.
 | **`bloom`** | ![bloom](docs/images/bloom.png) | Bright-pass threshold + blur additive glow. |
 | **`glitch`** | ![glitch](docs/images/glitch.png) | Digital band displacement with RGB channel split. |
 
+### Painting & Fine Art
+
+| Filter | Preview | What it does |
+| :--- | :---: | :--- |
+| **`oil_paint`** | ![oil_paint](docs/images/oil_paint.png) | Intensity-histogram painterly oil brush strokes. |
+| **`watercolor`** | ![watercolor](docs/images/watercolor.png) | Edge-preserving wash with pigment pooling & paper grain. |
+| **`impressionism`** | ![impressionism](docs/images/impressionism.png) | Gradient-oriented elliptical brush dabs with soft blending. |
+| **`pastel`** | ![pastel](docs/images/pastel.png) | Soft chalk-white lift with directional paper grain. |
+
+### Printmaking & Darkroom
+
+| Filter | Preview | What it does |
+| :--- | :---: | :--- |
+| **`halftone`** | ![halftone](docs/images/halftone.png) | Newspaper-style circular halftone dot screen on warm paper. |
+| **`duotone`** | ![duotone](docs/images/duotone.png) | Two-tone print from deep indigo shadows to warm amber highlights. |
+| **`solarize`** | ![solarize](docs/images/solarize.png) | Sabattier darkroom effect inverting channels above threshold 128. |
+| **`sketch`** | ![sketch](docs/images/sketch.png) | Pencil sketch from Sobel luminance edges. |
+
+### Stylized Distortion & Symmetry
+
+| Filter | Preview | What it does |
+| :--- | :---: | :--- |
+| **`chromatic`** | ![chromatic](docs/images/chromatic.png) | Radial RGB chromatic aberration lens fringe. |
+| **`swirl`** | ![swirl](docs/images/swirl.png) | Vortex twist around center with quadratic falloff. |
+| **`wave`** | ![wave](docs/images/wave.png) | Sinusoidal horizontal and vertical ripple distortion. |
+| **`mirror`** | ![mirror](docs/images/mirror.png) | Horizontal symmetry mirroring the left half onto the right. |
+
+### Illustration & Mosaic
+
+| Filter | Preview | What it does |
+| :--- | :---: | :--- |
+| **`stained_glass`** | ![stained_glass](docs/images/stained_glass.png) | Voronoi cells with average color and dark lead borders. |
+| **`mosaic`** | ![mosaic](docs/images/mosaic.png) | 12×12 average-color tiles with subtle grout edges. |
+| **`crosshatch`** | ![crosshatch](docs/images/crosshatch.png) | 4-layer luminance-driven ink hatching on parchment paper. |
+| **`pointillism`** | ![pointillism](docs/images/pointillism.png) | Circular paint dabs over a softly washed canvas base. |
+
 ---
 
 ## Project Structure
@@ -98,7 +134,7 @@ c-image-effects/
 ├── include/
 │   ├── image.h        # Image struct, clamping & bilinear sampling helpers
 │   ├── color.h        # Rec. 709 luminance & color linear interpolation
-│   └── filters.h      # Function declarations for all 21 filters
+│   └── filters.h      # Function declarations for all 37 filters
 ├── src/
 │   ├── main.c         # CLI & filter dispatch table
 │   ├── image.c        # Image load/save (stb_image) & pixel helpers

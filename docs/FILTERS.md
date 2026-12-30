@@ -154,3 +154,107 @@ A classic 3-step game-engine post-process:
 ![glitch](images/glitch.png)
 
 Shifts horizontal bands left/right and splits the red, green, and blue channels apart.
+
+---
+
+## 6. Painting & Fine Art
+
+These filters turn photographs into painterly media using neighborhoods, gradients, and brush dabs.
+
+### `oil_paint` — [src/filters/oil_paint.c](../src/filters/oil_paint.c)
+![oil_paint](images/oil_paint.png)
+
+Groups neighboring pixels (radius 3) into a 20-bin intensity histogram and averages the dominant local tone for thick, painterly brush strokes.
+
+### `watercolor` — [src/filters/watercolor.c](../src/filters/watercolor.c)
+![watercolor](images/watercolor.png)
+
+Uses an edge-preserving bilateral-style wash with a gentle saturation boost, luminance-gradient pigment pooling, and subtle paper grain.
+
+### `impressionism` — [src/filters/impressionism.c](../src/filters/impressionism.c)
+![impressionism](images/impressionism.png)
+
+Places jittered elliptical brush dabs oriented perpendicular to local luminance gradients, with subtle color variation and soft `color_lerp` blending.
+
+### `pastel` — [src/filters/pastel.c](../src/filters/pastel.c)
+![pastel](images/pastel.png)
+
+Combines a soft box-blurred base, mild desaturation, a warm chalk-white lift via `color_lerp`, and directional chalk paper grain.
+
+---
+
+## 7. Printmaking & Darkroom
+
+Inspired by classic analog printmaking and darkroom processes.
+
+### `halftone` — [src/filters/halftone.c](../src/filters/halftone.c)
+![halftone](images/halftone.png)
+
+Simulates a newspaper-style circular halftone dot screen using 6×6 cell luminance and anti-aliased ink dots on warm paper.
+
+### `duotone` — [src/filters/duotone.c](../src/filters/duotone.c)
+![duotone](images/duotone.png)
+
+Maps Rec. 709 luminance (with an S-curve contrast adjustment) from deep indigo shadows to warm amber highlights.
+
+### `solarize` — [src/filters/solarize.c](../src/filters/solarize.c)
+![solarize](images/solarize.png)
+
+Recreates the Sabattier darkroom effect by inverting RGB channels above threshold `128` while preserving alpha.
+
+### `sketch` — [src/filters/sketch.c](../src/filters/sketch.c)
+![sketch](images/sketch.png)
+
+Runs a 3×3 Sobel edge detector on luminance, mapping flat areas to bright paper and strong edges to dark graphite.
+
+---
+
+## 8. Stylized Distortion & Symmetry
+
+More coordinate-remapping effects using bilinear interpolation (`image_sample_bilinear`).
+
+### `chromatic` — [src/filters/chromatic.c](../src/filters/chromatic.c)
+![chromatic](images/chromatic.png)
+
+Radial chromatic aberration that shifts the red channel outward and the blue channel inward from the image center.
+
+### `swirl` — [src/filters/swirl.c](../src/filters/swirl.c)
+![swirl](images/swirl.png)
+
+Twists pixels into a vortex around the image center using a quadratic falloff angle.
+
+### `wave` — [src/filters/wave.c](../src/filters/wave.c)
+![wave](images/wave.png)
+
+Applies sinusoidal horizontal and vertical ripple distortion across the image.
+
+### `mirror` — [src/filters/mirror.c](../src/filters/mirror.c)
+![mirror](images/mirror.png)
+
+Creates horizontal symmetry by mirroring the left half of the image onto the right half.
+
+---
+
+## 9. Illustration & Mosaic
+
+Geometric tessellations and ink/dot illustration techniques.
+
+### `stained_glass` — [src/filters/stained_glass.c](../src/filters/stained_glass.c)
+![stained_glass](images/stained_glass.png)
+
+Partitions the image into deterministic Voronoi cells filled with each cell's average color, separated by dark lead came borders where `d2 - d1` is small.
+
+### `mosaic` — [src/filters/mosaic.c](../src/filters/mosaic.c)
+![mosaic](images/mosaic.png)
+
+Divides the image into non-overlapping `12×12` square tiles filled with their average RGBA color and subtle grout edges.
+
+### `crosshatch` — [src/filters/crosshatch.c](../src/filters/crosshatch.c)
+![crosshatch](images/crosshatch.png)
+
+Uses Rec. 709 luminance to layer up to 4 directions of ink hatching strokes blended onto warm parchment paper.
+
+### `pointillism` — [src/filters/pointillism.c](../src/filters/pointillism.c)
+![pointillism](images/pointillism.png)
+
+Scatters deterministic `xorshift32` circular paint dabs (radius 2–5) sampled from the source image over a softly washed canvas base.
