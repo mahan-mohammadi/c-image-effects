@@ -1,6 +1,6 @@
 # C Image Effects
 
-A beginner-friendly collection of **37 image processing and artistic post-processing filters** written from scratch in pure **C17** (no OpenCV, just `stb_image` and `stb_image_write`).
+A beginner-friendly collection of **80 image processing and artistic post-processing filters** written from scratch in pure **C17** (no OpenCV, just `stb_image` and `stb_image_write`).
 
 Each filter lives in its own small, readable `.c` file with comments explaining the math behind it — ideal for learning how image filters work under the hood.
 
@@ -32,7 +32,7 @@ cmake --build build -j
 # Apply a single filter
 ./build/image-effects assets/sample.png output/neon.png neon
 
-# Run all 37 filters at once into a folder
+# Run all 80 filters at once into a folder
 ./build/image-effects assets/sample.png --all output
 ```
 
@@ -125,6 +125,79 @@ See the full learning guide in **[docs/FILTERS.md](docs/FILTERS.md)**.
 | **`crosshatch`** | ![crosshatch](docs/images/crosshatch.png) | 4-layer luminance-driven ink hatching on parchment paper. |
 | **`pointillism`** | ![pointillism](docs/images/pointillism.png) | Circular paint dabs over a softly washed canvas base. |
 
+### Analog & Film Photography
+
+| Filter | Preview | What it does |
+| :--- | :---: | :--- |
+| **`redscale`** | ![redscale](docs/images/redscale.png) | Reversed-film warm red/amber color shift. |
+| **`cross_process`** | ![cross_process](docs/images/cross_process.png) | E-6 in C-41 style split-tone curve & contrast. |
+| **`halation`** | ![halation](docs/images/halation.png) | Red-orange glow around bright highlights. |
+| **`expired_film`** | ![expired_film](docs/images/expired_film.png) | Faded blacks, color cast, grain & vignette. |
+| **`double_exposure`** | ![double_exposure](docs/images/double_exposure.png) | Screen-blended shifted ghost exposure overlay. |
+| **`infrared`** | ![infrared](docs/images/infrared.png) | False-color infrared foliage & dark sky swap. |
+| **`light_leaks`** | ![light_leaks](docs/images/light_leaks.png) | Warm amber/crimson edge light-leak gradients. |
+
+### Printmaking & Engraving
+
+| Filter | Preview | What it does |
+| :--- | :---: | :--- |
+| **`ukiyoe`** | ![ukiyoe](docs/images/ukiyoe.png) | Japanese woodblock flat washes & bold ink outlines. |
+| **`linocut`** | ![linocut](docs/images/linocut.png) | High-contrast carved linoleum relief print. |
+| **`lithography`** | ![lithography](docs/images/lithography.png) | Grainy stone-print tonal wash with ink speckle. |
+| **`stippling`** | ![stippling](docs/images/stippling.png) | Density-mapped ink dot stipple illustration. |
+| **`risograph`** | ![risograph](docs/images/risograph.png) | Misregistered two-ink halftone stencil print. |
+| **`mezzotint`** | ![mezzotint](docs/images/mezzotint.png) | Rocker-textured dark-to-light engraved grain. |
+
+### Brushwork & Modernist Painting
+
+| Filter | Preview | What it does |
+| :--- | :---: | :--- |
+| **`impasto`** | ![impasto](docs/images/impasto.png) | Thick relief paint texture lit along edge slopes. |
+| **`palette_knife`** | ![palette_knife](docs/images/palette_knife.png) | Directional smeared flat paint knife strokes. |
+| **`gouache`** | ![gouache](docs/images/gouache.png) | Opaque matte pigment wash with soft tonal steps. |
+| **`cubism`** | ![cubism](docs/images/cubism.png) | Fragmented geometric facets with shifted sampling. |
+| **`fauvism`** | ![fauvism](docs/images/fauvism.png) | Bold hyper-saturated expressionist color remapping. |
+| **`dry_brush`** | ![dry_brush](docs/images/dry_brush.png) | Streaky bristle texture revealing paper underneath. |
+
+### Glitch, Data & Signal Art
+
+| Filter | Preview | What it does |
+| :--- | :---: | :--- |
+| **`datamosh`** | ![datamosh](docs/images/datamosh.png) | Simulated macroblock drag & I-frame smear. |
+| **`video_feedback`** | ![video_feedback](docs/images/video_feedback.png) | Recursive zoomed & rotated echo trail blend. |
+| **`chromatic_dispersion`** | ![chromatic_dispersion](docs/images/chromatic_dispersion.png) | Multi-tap prismatic RGB wavelength split. |
+| **`pixel_sort`** | ![pixel_sort](docs/images/pixel_sort.png) | Row-wise luminance-sorted bright pixel streaks. |
+| **`ascii_art`** | ![ascii_art](docs/images/ascii_art.png) | Block brightness rendered as crisp ASCII glyphs. |
+| **`dithering`** | ![dithering](docs/images/dithering.png) | Floyd-Steinberg / ordered error-diffusion dither. |
+| **`databend`** | ![databend](docs/images/databend.png) | Raw byte-level corruption & echo scan artifacts. |
+| **`moire`** | ![moire](docs/images/moire.png) | Overlapping sine-grid interference fringe pattern. |
+
+### Mathematical & Generative Art
+
+| Filter | Preview | What it does |
+| :--- | :---: | :--- |
+| **`voronoi_stippling`** | ![voronoi_stippling](docs/images/voronoi_stippling.png) | Luminance-weighted Voronoi dot stippling. |
+| **`reaction_diffusion`** | ![reaction_diffusion](docs/images/reaction_diffusion.png) | Gray-Scott Turing pattern modulated by image. |
+| **`flow_field`** | ![flow_field](docs/images/flow_field.png) | Streamlines traced through a procedural vector field. |
+| **`voronoi_mosaic`** | ![voronoi_mosaic](docs/images/voronoi_mosaic.png) | Jittered Voronoi tessellation filled with cell color. |
+| **`fractal_flame`** | ![fractal_flame](docs/images/fractal_flame.png) | Iterative nonlinear flame warp blended over source. |
+| **`contour_field`** | ![contour_field](docs/images/contour_field.png) | Topographic iso-luminance elevation contour lines. |
+| **`quadtree`** | ![quadtree](docs/images/quadtree.png) | Recursive variance-driven quadtree block subdivision. |
+
+### Optical, Lens & Physics
+
+| Filter | Preview | What it does |
+| :--- | :---: | :--- |
+| **`tilt_shift`** | ![tilt_shift](docs/images/tilt_shift.png) | Miniature-effect selective horizontal focus band. |
+| **`anamorphic`** | ![anamorphic](docs/images/anamorphic.png) | Wide horizontal cyan lens flare streak on highlights. |
+| **`long_exposure`** | ![long_exposure](docs/images/long_exposure.png) | Directional motion-blur light-trail smoothing. |
+| **`prism`** | ![prism](docs/images/prism.png) | Refracted multi-offset rainbow prism ghosting. |
+| **`thin_film`** | ![thin_film](docs/images/thin_film.png) | Iridescent soap-bubble interference color sheen. |
+| **`cyanotype`** | ![cyanotype](docs/images/cyanotype.png) | Prussian-blue iron-salt photographic contact print. |
+| **`photogravure`** | ![photogravure](docs/images/photogravure.png) | Warm copper-plate etched sepia intaglio print. |
+| **`diffraction`** | ![diffraction](docs/images/diffraction.png) | Starburst diffraction spikes radiating off highlights. |
+| **`night_vision`** | ![night_vision](docs/images/night_vision.png) | Phosphor-green amplified grain & tube vignette. |
+
 ---
 
 ## Project Structure
@@ -134,7 +207,7 @@ c-image-effects/
 ├── include/
 │   ├── image.h        # Image struct, clamping & bilinear sampling helpers
 │   ├── color.h        # Rec. 709 luminance & color linear interpolation
-│   └── filters.h      # Function declarations for all 37 filters
+│   └── filters.h      # Function declarations for all 80 filters
 ├── src/
 │   ├── main.c         # CLI & filter dispatch table
 │   ├── image.c        # Image load/save (stb_image) & pixel helpers

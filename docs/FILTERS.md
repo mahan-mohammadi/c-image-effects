@@ -258,3 +258,199 @@ Uses Rec. 709 luminance to layer up to 4 directions of ink hatching strokes blen
 ![pointillism](images/pointillism.png)
 
 Scatters deterministic `xorshift32` circular paint dabs (radius 2–5) sampled from the source image over a softly washed canvas base.
+
+---
+
+## 10. Analog & Film Photography
+
+### `redscale` — [src/filters/redscale.c](../src/filters/redscale.c)
+![redscale](images/redscale.png)
+Simulates loading color negative film backwards so light passes through the red layer first, producing warm red and amber tones.
+
+### `cross_process` — [src/filters/cross_process.c](../src/filters/cross_process.c)
+![cross_process](images/cross_process.png)
+Mimics developing slide film (E-6) in C-41 chemistry with per-channel S-curves and split-toned shadows/highlights.
+
+### `halation` — [src/filters/halation.c](../src/filters/halation.c)
+![halation](images/halation.png)
+Extracts bright highlights and adds a soft red-orange scatter glow around them, like light bouncing off the film base.
+
+### `expired_film` — [src/filters/expired_film.c](../src/filters/expired_film.c)
+![expired_film](images/expired_film.png)
+Lifts blacks, adds a faded color cast, deterministic film grain, and a subtle vignette.
+
+### `double_exposure` — [src/filters/double_exposure.c](../src/filters/double_exposure.c)
+![double_exposure](images/double_exposure.png)
+Blends a shifted ghost copy of the image over itself using a photographic screen blend.
+
+### `infrared` — [src/filters/infrared.c](../src/filters/infrared.c)
+![infrared](images/infrared.png)
+False-color infrared look that darkens skies and pushes bright foliage into surreal pink/white tones.
+
+### `light_leaks` — [src/filters/light_leaks.c](../src/filters/light_leaks.png)
+![light_leaks](images/light_leaks.png)
+Overlays warm amber and crimson radial edge gradients to simulate unsealed analog camera backs.
+
+---
+
+## 11. Printmaking & Engraving
+
+### `ukiyoe` — [src/filters/ukiyoe.c](../src/filters/ukiyoe.c)
+![ukiyoe](images/ukiyoe.png)
+Posterizes flat pigment washes and overlays bold ink outlines inspired by Japanese woodblock prints.
+
+### `linocut` — [src/filters/linocut.c](../src/filters/linocut.c)
+![linocut](images/linocut.png)
+High-contrast carved linoleum relief print separating ink and paper tones.
+
+### `lithography` — [src/filters/lithography.c](../src/filters/lithography.c)
+![lithography](images/lithography.png)
+Grainy stone-print tonal wash with speckled ink texture.
+
+### `stippling` — [src/filters/stippling.c](../src/filters/stippling.c)
+![stippling](images/stippling.png)
+Maps local darkness to the density of fine ink stipple dots on paper.
+
+### `risograph` — [src/filters/risograph.c](../src/filters/risograph.c)
+![risograph](images/risograph.png)
+Two-ink halftone stencil print with slight layer misregistration.
+
+### `mezzotint` — [src/filters/mezzotint.c](../src/filters/mezzotint.c)
+![mezzotint](images/mezzotint.png)
+Rocker-textured dark-to-light engraved tonal grain.
+
+---
+
+## 12. Brushwork & Modernist Painting
+
+### `impasto` — [src/filters/impasto.c](../src/filters/impasto.c)
+![impasto](images/impasto.png)
+Creates thick relief paint texture by lighting the image along local luminance slopes.
+
+### `palette_knife` — [src/filters/palette_knife.c](../src/filters/palette_knife.c)
+![palette_knife](images/palette_knife.png)
+Smears flat directional blocks of paint across the canvas like a steel palette knife.
+
+### `gouache` — [src/filters/gouache.c](../src/filters/gouache.c)
+![gouache](images/gouache.png)
+Opaque matte pigment wash with softened tonal quantization.
+
+### `cubism` — [src/filters/cubism.c](../src/filters/cubism.c)
+![cubism](images/cubism.png)
+Fragments the image into geometric facets sampled from slightly shifted perspectives.
+
+### `fauvism` — [src/filters/fauvism.c](../src/filters/fauvism.png)
+![fauvism](images/fauvism.png)
+Bold, hyper-saturated expressionist color remapping inspired by early 20th-century Fauvist painters.
+
+### `dry_brush` — [src/filters/dry_brush.c](../src/filters/dry_brush.c)
+![dry_brush](images/dry_brush.png)
+Streaky bristle strokes that let the underlying paper grain peek through.
+
+---
+
+## 13. Glitch, Data & Signal Art
+
+### `datamosh` — [src/filters/datamosh.c](../src/filters/datamosh.c)
+![datamosh](images/datamosh.png)
+Simulates compressed-video macroblock dragging and I-frame smearing.
+
+### `video_feedback` — [src/filters/video_feedback.c](../src/filters/video_feedback.png)
+![video_feedback](images/video_feedback.png)
+Recursive zoomed and rotated echo trails reminiscent of pointing a camcorder at a CRT.
+
+### `chromatic_dispersion` — [src/filters/chromatic_dispersion.c](../src/filters/chromatic_dispersion.png)
+![chromatic_dispersion](images/chromatic_dispersion.png)
+Multi-tap prismatic wavelength split fanning RGB channels apart.
+
+### `pixel_sort` — [src/filters/pixel_sort.c](../src/filters/pixel_sort.png)
+![pixel_sort](images/pixel_sort.png)
+Sorts bright horizontal pixel spans by luminance to create cascading streaks.
+
+### `ascii_art` — [src/filters/ascii_art.c](../src/filters/ascii_art.png)
+![ascii_art](images/ascii_art.png)
+Renders block brightness levels as crisp ASCII bitmap glyphs.
+
+### `dithering` — [src/filters/dithering.c](../src/filters/dithering.png)
+![dithering](images/dithering.png)
+Error-diffusion / ordered dithering to simulate limited retro color palettes.
+
+### `databend` — [src/filters/databend.c](../src/filters/databend.png)
+![databend](images/databend.png)
+Raw byte-level corruption and echo scanline artifacts.
+
+### `moire` — [src/filters/moire.c](../src/filters/moire.png)
+![moire](images/moire.png)
+Overlapping sinusoidal grids producing optical interference fringe patterns.
+
+---
+
+## 14. Mathematical & Generative Art
+
+### `voronoi_stippling` — [src/filters/voronoi_stippling.c](../src/filters/voronoi_stippling.c)
+![voronoi_stippling](images/voronoi_stippling.png)
+Luminance-weighted Voronoi dot stippling.
+
+### `reaction_diffusion` — [src/filters/reaction_diffusion.c](../src/filters/reaction_diffusion.png)
+![reaction_diffusion](images/reaction_diffusion.png)
+Gray-Scott Turing morphogenesis pattern modulated by the source image.
+
+### `flow_field` — [src/filters/flow_field.c](../src/filters/flow_field.png)
+![flow_field](images/flow_field.png)
+Streamlines traced through a smooth procedural vector field.
+
+### `voronoi_mosaic` — [src/filters/voronoi_mosaic.c](../src/filters/voronoi_mosaic.png)
+![voronoi_mosaic](images/voronoi_mosaic.png)
+Jittered Voronoi tessellation filled with each cell's average color.
+
+### `fractal_flame` — [src/filters/fractal_flame.c](../src/filters/fractal_flame.png)
+![fractal_flame](images/fractal_flame.png)
+Iterative nonlinear flame warp blended over the source image.
+
+### `contour_field` — [src/filters/contour_field.c](../src/filters/contour_field.png)
+![contour_field](images/contour_field.png)
+Topographic iso-luminance elevation contour lines.
+
+### `quadtree` — [src/filters/quadtree.c](../src/filters/quadtree.png)
+![quadtree](images/quadtree.png)
+Recursive variance-driven quadtree subdivision producing detailed blocks where contrast is high.
+
+---
+
+## 15. Optical, Lens & Physics
+
+### `tilt_shift` — [src/filters/tilt_shift.c](../src/filters/tilt_shift.png)
+![tilt_shift](images/tilt_shift.png)
+Miniature-effect selective horizontal focus band with blurred top and bottom.
+
+### `anamorphic` — [src/filters/anamorphic.c](../src/filters/anamorphic.png)
+![anamorphic](images/anamorphic.png)
+Wide horizontal cyan lens flare streak radiating from bright highlights.
+
+### `long_exposure` — [src/filters/long_exposure.c](../src/filters/long_exposure.png)
+![long_exposure](images/long_exposure.png)
+Directional motion-blur light-trail smoothing.
+
+### `prism` — [src/filters/prism.c](../src/filters/prism.png)
+![prism](images/prism.png)
+Refracted multi-offset rainbow prism ghosting.
+
+### `thin_film` — [src/filters/thin_film.c](../src/filters/thin_film.png)
+![thin_film](images/thin_film.png)
+Iridescent soap-bubble thin-film interference color sheen.
+
+### `cyanotype` — [src/filters/cyanotype.c](../src/filters/cyanotype.png)
+![cyanotype](images/cyanotype.png)
+Prussian-blue iron-salt photographic contact print.
+
+### `photogravure` — [src/filters/photogravure.c](../src/filters/photogravure.png)
+![photogravure](images/photogravure.png)
+Warm copper-plate etched sepia intaglio print.
+
+### `diffraction` — [src/filters/diffraction.c](../src/filters/diffraction.png)
+![diffraction](images/diffraction.png)
+Starburst diffraction spikes radiating off bright highlights.
+
+### `night_vision` — [src/filters/night_vision.c](../src/filters/night_vision.png)
+![night_vision](images/night_vision.png)
+Phosphor-green amplified luminance with grain and circular tube vignette.
